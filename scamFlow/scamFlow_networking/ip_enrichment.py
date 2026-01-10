@@ -1,7 +1,10 @@
-import requests
+import glob
 import json
 import os
-import glob
+import requests
+import whois
+
+from ipwhois import IPWhois
 from typing import Dict, Optional
 
 # Define the folder containing parsed JSON files
