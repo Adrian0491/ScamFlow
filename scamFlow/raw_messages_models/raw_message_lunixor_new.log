@@ -1,6 +1,6 @@
 Received: from 127.0.0.1
  by atlas-production.v2-mail-prod1-bf1.omega.yahoo.com pod-id atlas--production-bf1-85f67d596-dl427.bf1.yahoo.com with HTTP; Wed, 11 Jun 2025 17:20:03 +0000
-Return-Path: <bounces+53232301-4de6-pircalaboiu.adrian=yahoo.com@em6792.lunixor.com>
+Return-Path: <bounces+53232301-4de6-victim=example.com@em6792.lunixor.com>
 X-Originating-Ip: [208.117.50.112]
 Received-SPF: pass (domain of em6792.lunixor.com designates 208.117.50.112 as permitted sender)
 Authentication-Results: atlas-production.v2-mail-prod1-bf1.omega.yahoo.com;
@@ -8,7 +8,7 @@ Authentication-Results: atlas-production.v2-mail-prod1-bf1.omega.yahoo.com;
  dkim=pass header.i=@sendgrid.info header.s=smtpapi arc_overridden_status=NOT_OVERRIDDEN;
  spf=pass smtp.mailfrom=em6792.lunixor.com arc_overridden_status=NOT_OVERRIDDEN;
  dmarc=pass(p=NONE) header.from=lunixor.com arc_overridden_status=NOT_OVERRIDDEN;
-X-Apparently-To: pircalaboiu.adrian@yahoo.com; Wed, 11 Jun 2025 17:20:04 +0000
+X-Apparently-To: victim@example.com; Wed, 11 Jun 2025 17:20:04 +0000
 X-YMailISG: jJTZgeMWLDvoKy4aPhuytDyt0olPJJy8iP_tR2F69HGeEBeR
  FwwF.qiJXUp7psi3K_U0AQXMuf_qLat1eLq0S2jIL7twgGcTPPNZ.n7FM9L3
  SNrddoYyI.wQVKk4ntUqNigFAvU85Y2Hi9JBrlj1hLDOoTGjYl0N5aLoGWix
@@ -77,7 +77,7 @@ X-SG-ID:
  =?us-ascii?Q?BNtuljiJrFosI0V4HRNyAS4kahq3sTM65Snghmb?=
  =?us-ascii?Q?ayduELgeSGnwUnYupTapCXmUS=2FhhET2nB+gUC8M?=
  =?us-ascii?Q?UdiS2KRxgedp=2F9YRpw?=
-To: pircalaboiu.adrian@yahoo.com
+To: victim@example.com
 X-Entity-ID: u001.kOQW5H7VuxRRYB0+Wkx/TA==
 Content-Length: 10160
 

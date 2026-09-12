@@ -1,4 +1,5 @@
 import glob
+import ipaddress
 import json
 import os
 import requests
@@ -9,6 +10,15 @@ from typing import Dict, Optional
 
 # Define the folder containing parsed JSON files
 JSON_DIR = "scamFlow/JSON_Output"
+
+
+def _validate_ip(ip: str) -> Optional[str]:
+    """Return an error message if ip is not a well-formed IP address, else None."""
+    try:
+        ipaddress.ip_address(ip)
+        return None
+    except (ValueError, TypeError):
+        return f"Invalid IP address: {ip!r}"
 
 class IPEnricher:
     """
@@ -22,6 +32,10 @@ class IPEnricher:
         self.data: Dict[str, Optional[str]] = {}
 
     def enrich_ip(self) -> Dict[str, Optional[str]]:
+        error = _validate_ip(self.ip)
+        if error:
+            self.data = {"Error": error}
+            return self.data
         try:
             response = requests.get(
                 f"http://ip-api.com/json/{self.ip}?fields=status,message,continent,country,regionName,city,isp,org,asname,query"
@@ -49,7 +63,7 @@ class AbuseChecker:
     Checks if the IP has been reported for malicious activity using the Abuse IPDB API.
     Returns abuse confidence score, number of reports and the country.
     """
-    API_KEY = "" # Please create account and use personal token.
+    API_KEY = os.getenv("ABUSEIPDB_API_KEY", "")  # set the ABUSEIPDB_API_KEY env var
     API_URL = "https://api.abuseipdb.com/api/v2/check"
 
     def __init__(self, ip: str):
@@ -61,6 +75,10 @@ class AbuseChecker:
         self.data: Dict[str, Optional[str]] = {}
 
     def abuse_checker(self) -> Dict[str, Optional[str]]:
+        error = _validate_ip(self.ip)
+        if error:
+            self.data = {"Error": error}
+            return self.data
         try:
             response = requests.get(
                 self.API_URL,
@@ -83,7 +101,7 @@ class GeoLocator:
     Uses ipinfo.io to fetch geolocation, hosting type and privacy info.
     Includes detection of VPN, hosting provider or Tor exit node.
     """
-    TOKEN = "123asdf213"   # Please create account and use personal token.
+    TOKEN = os.getenv("IPINFO_TOKEN", "")  # set the IPINFO_TOKEN env var
     API_URL = "https://ipinfo.io"
 
     def __init__(self, ip_address: str):
@@ -91,6 +109,10 @@ class GeoLocator:
         self.data: Dict[str, Optional[str]] = {}
 
     def lookup_geo(self) -> Dict[str, Optional[str]]:
+        error = _validate_ip(self.ip)
+        if error:
+            self.data = {"Error": error}
+            return self.data
         try:
             response = requests.get(f"{self.API_URL}/{self.ip}?token={self.TOKEN}")
             result = response.json()

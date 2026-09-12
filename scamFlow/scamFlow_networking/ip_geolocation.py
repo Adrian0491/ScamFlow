@@ -1,4 +1,5 @@
 import datetime
+import ipaddress
 import requests
 import json
 import geopy
@@ -22,10 +23,16 @@ def geolocate_ip(ip_address):
     """
     intel = {
         "ip": ip_address,
-        "timestamp": datetime.datetime.isoformat(),
+        "timestamp": datetime.datetime.now().isoformat(),
         "source": "ip_geolocation"
     }
-    
+
+    try:
+        ipaddress.ip_address(ip_address)
+    except (ValueError, TypeError):
+        intel["error"] = f"Invalid IP address: {ip_address!r}"
+        return intel
+
     # First attempt: Use geopy (Nominatim)
     try:
         location = geolocator.geocode(ip_address)

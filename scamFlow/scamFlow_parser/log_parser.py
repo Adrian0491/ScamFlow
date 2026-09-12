@@ -38,17 +38,26 @@ class LogParser:
             match = re.search(pattern, self.raw_email, re.MULTILINE)
             self.parsed_data[key] = match.group(1).strip() if match else None
 
-        # Log essential extracted header data
+        # Log essential extracted header data. Values come from an untrusted,
+        # attacker-controlled email, so strip control/line-break characters
+        # first to prevent log forging via crafted headers.
         log_msg = (
-            f"From: {self.parsed_data.get('From')} | "
-            f"X-Originating-IP: {self.parsed_data.get('X-Originating-Ip')} | "
+            f"From: {self._sanitize_for_log(self.parsed_data.get('From'))} | "
+            f"X-Originating-IP: {self._sanitize_for_log(self.parsed_data.get('X-Originating-Ip'))} | "
             f"DateTime: {datetime.now().strftime('%m-%d-%y %H:%M')}"
         )
         self.logger.info(log_msg)
 
+    @staticmethod
+    def _sanitize_for_log(value: Optional[str]) -> Optional[str]:
+        """Strip characters that could be used to forge or split log lines."""
+        if value is None:
+            return None
+        return re.sub(r"[\r\n\x00-\x1f]+", " ", value).strip()
+
     def extract_links(self) -> None:
         """Extract all HTTP/HTTPS links from the email."""
-        links = re.findall(r"https?://[\w\.-]+(?:/[\w\./\-\?=&%]*)?", self.raw_email)
+        links = re.findall(r"https?://[^\s\"'<>\)]+", self.raw_email)
         self.parsed_data["Links"] = links if links else []
 
     def extract_all(self) -> Dict[str, Union[Optional[str], List[str]]]:

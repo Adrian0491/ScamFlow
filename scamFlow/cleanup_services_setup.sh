@@ -18,7 +18,7 @@ SCRIPT_PATH="/home/adi/Desktop/codingStuff/ScamFlow-Reporting/scamFlow/cron/arch
 # Validate script exists
 if [ ! -f "$SCRIPT_PATH" ]; then
     echo "[ERROR] Archival script not found at $SCRIPT_PATH"
-    exit 1sudo
+    exit 1
 fi
 
 # Create .service file

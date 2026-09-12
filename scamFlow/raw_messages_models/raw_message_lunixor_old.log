@@ -8,7 +8,7 @@ Authentication-Results: atlas-production.v2-mail-prod1-gq1.omega.yahoo.com;
  dkim=pass header.i=@mrelayip.com header.s=ipzs1 arc_overridden_status=NOT_OVERRIDDEN;
  spf=pass smtp.mailfrom=emails.lunixor.com arc_overridden_status=NOT_OVERRIDDEN;
  dmarc=pass(p=NONE) header.from=lunixor.com arc_overridden_status=NOT_OVERRIDDEN;
-X-Apparently-To: pircalaboiu.adrian@yahoo.com; Sat, 31 May 2025 18:23:42 +0000
+X-Apparently-To: victim@example.com; Sat, 31 May 2025 18:23:42 +0000
 X-YMailISG: S.GBiMoWLDsrZaiBXcUDpgpaLquUWUrozgViQyW__nigoTUK
  QDibKrIhF8yEYzqGaphoDZo_tBvbw8QuUAEmD4Zw4X761S9bMUZkpDl4fLd7
  3UjFcGTGRli6wIRNJEHy4_I6bTBhcCRRP6umOD3bMR2ZF80r8d6GTwczZAus
@@ -56,7 +56,7 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=ipzs1; d=mrelayip.com;
    UcJp2tQ+aVdT4yWc9G8vh7a/gJfb3TYTCoHdTA==
 From: Michael Welm <careers@lunixor.com>
 Reply-To: careers@lunixor.com
-To: George Adrian Pircalaboiu <pircalaboiu.adrian@yahoo.com>
+To: Jane Doe <victim@example.com>
 Message-ID: <1_qd6yJi2eLg@emails.lunixor.com>
 Subject: Application Update - Invitation to Join Our Team
 MIME-Version: 1.0
@@ -78,7 +78,7 @@ Content-Type: text/plain;
  charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hello George Adrian Pircalaboiu ,
+Hello Jane Doe ,
 
 This email is to follow up on your application for
 the position at Lunixor, submitted via LinkedIn. Following our
@@ -92,7 +92,7 @@ https://lunixor.com/join
 We welcome any questions you may have. Thank you for
 your time, and we anticipate your response.
 
-This email was sent to pircalaboiu.adrian@yahoo.com
+This email was sent to victim@example.com
 
 If you no longer wish to receive these emails, you
 can unsubscribe here 
@@ -289,7 +289,7 @@ sentation" style width=3D"100%">
 
       <div style=3D"font-family:Arial, sans-serif;font-size:16px;font-wei=
 ght:normal;line-height:1.3;text-align:center;color:#000000;">
-<div>Hello =C2=A0George Adrian Pircalaboiu ,</div>
+<div>Hello =C2=A0Jane Doe ,</div>
             <div>=C2=A0</div>
             <div>This email is to follow up on your application for the p=
 osition at Lunixor, submitted via LinkedIn. Following our review, we are =
@@ -412,7 +412,7 @@ sentation" style width=3D"100%">
 
       <div style=3D"font-family:Arial, sans-serif;font-size:16px;font-wei=
 ght:normal;line-height:1.3;text-align:center;color:#000000;">This email w=
-as sent to=C2=A0pircalaboiu.adrian@yahoo.com=C2=A0</div>
+as sent to=C2=A0victim@example.com=C2=A0</div>
     =
 
                 </td>

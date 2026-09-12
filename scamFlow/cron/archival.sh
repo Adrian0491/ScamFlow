@@ -25,7 +25,7 @@ log_message() {
 delete_json_files() {
     if [ -d "$TARGET_DIR" ]; then
         JSON_COUNT=$(find "$TARGET_DIR" -type f -name "*.json" | wc -l)
-        if [ "$JSON_COUNT" -eq 0]; then
+        if [ "$JSON_COUNT" -eq 0 ]; then
             log_message "No JSON files found in $TARGET_DIR. Nothing to delete."
         else
             log_message "Starting cleanup: Found $JSON_COUNT files in $TARGET_DIR"
@@ -34,6 +34,7 @@ delete_json_files() {
         fi
     else
         log_message "[ERROR] Directory not found: $TARGET_DIR"
+    fi
 }
 
 # --- Function: Prune old cleanup.log if older than 7 days ---
