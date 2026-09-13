@@ -131,6 +131,57 @@ class GeoLocator:
             self.data = {"Error": str(e)}
         return self.data
 
+class WhoisLookup:
+    """
+    Looks up WHOIS/RDAP registration data for a domain (via python-whois) and/or
+    an IP address (via IPWhois/RDAP), to help identify who registered the
+    infrastructure behind a scam campaign.
+    """
+    def __init__(self, domain: str = None, ip: str = None):
+        self.domain = domain
+        self.ip = ip
+
+    def domain_whois(self) -> Dict[str, Optional[str]]:
+        if not self.domain:
+            return {"Error": "No domain provided"}
+        try:
+            result = whois.whois(self.domain)
+            return {
+                "Registrar": result.get("registrar"),
+                "Creation Date": str(result.get("creation_date")),
+                "Expiration Date": str(result.get("expiration_date")),
+                "Name Servers": result.get("name_servers"),
+                "Org": result.get("org"),
+                "Country": result.get("country"),
+            }
+        except Exception as e:
+            return {"Error": str(e)}
+
+    def ip_whois(self) -> Dict[str, Optional[str]]:
+        error = _validate_ip(self.ip) if self.ip else "No IP provided"
+        if error:
+            return {"Error": error}
+        try:
+            result = IPWhois(self.ip).lookup_rdap(depth=1)
+            network = result.get("network") or {}
+            return {
+                "ASN": result.get("asn"),
+                "ASN Description": result.get("asn_description"),
+                "ASN Country Code": result.get("asn_country_code"),
+                "Network Name": network.get("name"),
+                "Network CIDR": network.get("cidr"),
+            }
+        except Exception as e:
+            return {"Error": str(e)}
+
+    def to_dict(self) -> Dict[str, Dict[str, Optional[str]]]:
+        result = {}
+        if self.domain:
+            result["Domain WHOIS"] = self.domain_whois()
+        if self.ip:
+            result["IP WHOIS"] = self.ip_whois()
+        return result
+
 if __name__ == "__main__":
     json_files = glob.glob(os.path.join(JSON_DIR, "*.json"))
 

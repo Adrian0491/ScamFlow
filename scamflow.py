@@ -15,7 +15,7 @@ sys.path.insert(0, REPO_ROOT)
 
 from scamFlow.scamFlow_parser.log_parser import LogParser
 from scamFlow.scamFlow_networking.dns_lookup import DNSLookup
-from scamFlow.scamFlow_networking.ip_enrichment import IPEnricher, AbuseChecker, GeoLocator
+from scamFlow.scamFlow_networking.ip_enrichment import IPEnricher, AbuseChecker, GeoLocator, WhoisLookup
 
 JSON_OUTPUT_DIR = "scamFlow/JSON_Output"
 
@@ -42,7 +42,7 @@ def _flatten(data: Dict, prefix: str = "") -> Dict[str, str]:
 
 
 def build_report(raw_email: str) -> Dict:
-    """Parse the raw email, then enrich its domain/IP via DNS, WHOIS-style abuse and geo lookups."""
+    """Parse the raw email, then enrich its domain/IP via DNS, WHOIS, abuse and geo lookups."""
     parsed = LogParser(raw_email).extract_all()
     report: Dict = {"parsed": parsed, "generated_at": datetime.now().isoformat()}
 
@@ -56,6 +56,9 @@ def build_report(raw_email: str) -> Dict:
         report["ip_enrichment"] = IPEnricher(ip).enrich_ip()
         report["abuse_check"] = AbuseChecker(ip).abuse_checker()
         report["geolocation"] = GeoLocator(ip).lookup_geo()
+
+    if domain or ip:
+        report["whois"] = WhoisLookup(domain=domain, ip=ip).to_dict()
 
     return report
 
