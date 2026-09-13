@@ -5,6 +5,7 @@ __pycache__/
 # Runtime data — raw captured emails, parsed output, and logs may contain
 # real PII (sender addresses, headers) and should not be committed.
 scamFlow/JSON_Output/*.json
+scamFlow/JSON_Output/*.csv
 scamFlow/logs/*.log
 scamFlow/logs/**/*.log
 scamFlow/raw_messages_models/*.log
