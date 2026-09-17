@@ -14,8 +14,10 @@ os.chdir(REPO_ROOT)
 sys.path.insert(0, REPO_ROOT)
 
 from scamFlow.scamFlow_parser.log_parser import LogParser
+from scamFlow.scamFlow_parser.campaign_tracker import CampaignTracker
 from scamFlow.scamFlow_networking.dns_lookup import DNSLookup
 from scamFlow.scamFlow_networking.ip_enrichment import IPEnricher, AbuseChecker, GeoLocator, WhoisLookup
+from scamFlow.scamFlow_networking.safe_browsing import SafeBrowsingChecker
 
 JSON_OUTPUT_DIR = "scamFlow/JSON_Output"
 
@@ -59,6 +61,13 @@ def build_report(raw_email: str) -> Dict:
 
     if domain or ip:
         report["whois"] = WhoisLookup(domain=domain, ip=ip).to_dict()
+
+    links = parsed.get("Links") or []
+    if links:
+        report["safe_browsing"] = SafeBrowsingChecker(links).check_urls()
+
+    if domain:
+        report["campaign"] = CampaignTracker().record(domain, parsed.get("Subject"))
 
     return report
 
