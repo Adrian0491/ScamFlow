@@ -7,7 +7,7 @@ import glob
 from typing import Optional, Dict, List, Union
 from datetime import datetime
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')))
 from scamFlow.logging.log_indexing import Logging
 
 # Constants for paths

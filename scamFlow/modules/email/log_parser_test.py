@@ -3,7 +3,7 @@ import os
 import tempfile
 import unittest
 
-from scamFlow.scamFlow_parser.log_parser import LogParser
+from scamFlow.modules.email.log_parser import LogParser
 
 
 class LogParserTesting(unittest.TestCase):

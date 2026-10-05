@@ -169,7 +169,7 @@ npx license-checker --summary
 
 ## Roadmap
 
-- [ ] Phase 1: Refactor into shared core + `email` module (partial: email parsing and lookups are separate modules, but there is no shared core layer yet)
+- [x] Phase 1: Refactor into shared core + `email` module
 - [ ] Phase 2: PostgreSQL storage and findings schema
 - [ ] Phase 3: Graph layer (Apache AGE) and Python report charts
 - [ ] Phase 4: FastAPI endpoints

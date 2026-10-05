@@ -2,7 +2,7 @@ from unittest.mock import Mock
 
 import pytest
 
-GEOPY_GEOCODE = "scamFlow.scamFlow_networking.ip_geolocation.geolocator.geocode"
+GEOPY_GEOCODE = "scamFlow.core.lookups.ip_geolocation.geolocator.geocode"
 
 
 @pytest.fixture

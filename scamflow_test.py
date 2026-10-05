@@ -5,20 +5,21 @@ from unittest.mock import Mock
 import pytest
 
 import scamflow
+from scamFlow.core import report as core_report
 
 
 def test_extract_domain_from_display_name_header():
-    assert scamflow._extract_domain("Lunixor <admin@lunixor.com>") == "lunixor.com"
+    assert core_report._extract_domain("Lunixor <admin@lunixor.com>") == "lunixor.com"
 
 
 def test_extract_domain_handles_missing_or_plain_values():
-    assert scamflow._extract_domain(None) is None
-    assert scamflow._extract_domain("") is None
-    assert scamflow._extract_domain("no address here") is None
+    assert core_report._extract_domain(None) is None
+    assert core_report._extract_domain("") is None
+    assert core_report._extract_domain("no address here") is None
 
 
 def test_flatten_nests_keys_and_joins_lists():
-    flat = scamflow._flatten({"a": {"b": 1}, "links": ["x", "y"]})
+    flat = core_report._flatten({"a": {"b": 1}, "links": ["x", "y"]})
 
     assert flat == {"a.b": 1, "links": "x; y"}
 
@@ -33,7 +34,7 @@ def stub_enrichment(monkeypatch):
         stub.return_value.lookup_geo.return_value = result
         stub.return_value.check_urls.return_value = result
         stub.return_value.record.return_value = result
-        monkeypatch.setattr(scamflow, name, stub)
+        monkeypatch.setattr(core_report, name, stub)
         return stub
 
     return make_stub
@@ -62,7 +63,7 @@ FULL_EMAIL = (
 
 
 def test_build_report_runs_every_enrichment_when_data_present(stubbed_all):
-    report = scamflow.build_report(FULL_EMAIL)
+    report = core_report.build_report(FULL_EMAIL)
 
     for key in ["parsed", "generated_at", "dns", "reverse_dns", "ip_enrichment",
                 "abuse_check", "geolocation", "whois", "safe_browsing", "campaign"]:
@@ -74,7 +75,7 @@ def test_build_report_runs_every_enrichment_when_data_present(stubbed_all):
 
 
 def test_build_report_skips_enrichment_without_domain_or_ip(stubbed_all):
-    report = scamflow.build_report("Subject: no sender info\n")
+    report = core_report.build_report("Subject: no sender info\n")
 
     assert "parsed" in report
     for key in ["dns", "reverse_dns", "ip_enrichment", "abuse_check", "geolocation",
@@ -84,10 +85,10 @@ def test_build_report_skips_enrichment_without_domain_or_ip(stubbed_all):
 
 
 def test_write_report_json_round_trip(tmp_path, monkeypatch):
-    monkeypatch.setattr(scamflow, "JSON_OUTPUT_DIR", str(tmp_path))
+    monkeypatch.setattr(core_report, "JSON_OUTPUT_DIR", str(tmp_path))
     report = {"parsed": {"From": "a@b.example"}, "dns": {"A Records": ["1.2.3.4"]}}
 
-    out_path = scamflow.write_report(report, "sample", "json")
+    out_path = core_report.write_report(report, "sample", "json")
 
     assert out_path.endswith("sample_report.json")
     with open(out_path, "r", encoding="utf-8") as f:
@@ -95,9 +96,9 @@ def test_write_report_json_round_trip(tmp_path, monkeypatch):
 
 
 def test_write_report_csv_flattens_fields(tmp_path, monkeypatch):
-    monkeypatch.setattr(scamflow, "JSON_OUTPUT_DIR", str(tmp_path))
+    monkeypatch.setattr(core_report, "JSON_OUTPUT_DIR", str(tmp_path))
 
-    out_path = scamflow.write_report({"parsed": {"From": "a@b.example"}}, "sample", "csv")
+    out_path = core_report.write_report({"parsed": {"From": "a@b.example"}}, "sample", "csv")
 
     with open(out_path, "r", encoding="utf-8", newline="") as f:
         rows = list(csv.reader(f))
@@ -105,10 +106,10 @@ def test_write_report_csv_flattens_fields(tmp_path, monkeypatch):
 
 
 def test_write_report_rejects_unknown_format(tmp_path, monkeypatch):
-    monkeypatch.setattr(scamflow, "JSON_OUTPUT_DIR", str(tmp_path))
+    monkeypatch.setattr(core_report, "JSON_OUTPUT_DIR", str(tmp_path))
 
     with pytest.raises(ValueError):
-        scamflow.write_report({}, "sample", "xml")
+        core_report.write_report({}, "sample", "xml")
 
 
 def test_parse_args_requires_file_or_paste_header():

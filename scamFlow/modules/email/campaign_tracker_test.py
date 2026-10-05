@@ -1,6 +1,6 @@
 import json
 
-from scamFlow.scamFlow_parser.campaign_tracker import CampaignTracker, MAX_TRACKED_SUBJECTS
+from scamFlow.modules.email.campaign_tracker import CampaignTracker, MAX_TRACKED_SUBJECTS
 
 
 def test_first_record_creates_entry(tmp_path):

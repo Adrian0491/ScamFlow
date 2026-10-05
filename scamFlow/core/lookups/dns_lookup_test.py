@@ -4,10 +4,10 @@ from unittest.mock import patch, Mock
 import sys
 import os
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..')))
 
 from scamFlow.logging.log_indexing import *
-from scamFlow.scamFlow_networking.dns_lookup import *
+from scamFlow.core.lookups.dns_lookup import *
 
 class TestDNSLookup(unittest.TestCase):
 

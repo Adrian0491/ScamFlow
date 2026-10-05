@@ -1,8 +1,8 @@
 import responses
 
-from scamFlow.scamFlow_networking.ip_geolocation import geolocate_ip
+from scamFlow.core.lookups.ip_geolocation import geolocate_ip
 
-GEOPY_GEOCODE = "scamFlow.scamFlow_networking.ip_geolocation.geolocator.geocode"
+GEOPY_GEOCODE = "scamFlow.core.lookups.ip_geolocation.geolocator.geocode"
 
 
 @responses.activate

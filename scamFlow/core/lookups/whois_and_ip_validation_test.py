@@ -2,17 +2,17 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from scamFlow.scamFlow_networking.ip_enrichment import (
+from scamFlow.core.lookups.ip_enrichment import (
     AbuseChecker,
     GeoLocator,
     IPEnricher,
     WhoisLookup,
 )
-from scamFlow.scamFlow_networking.ip_geolocation import geolocate_ip
+from scamFlow.core.lookups.ip_geolocation import geolocate_ip
 
-WHOIS_PATH = "scamFlow.scamFlow_networking.ip_enrichment.whois.whois"
-IPWHOIS_PATH = "scamFlow.scamFlow_networking.ip_enrichment.IPWhois"
-REQUESTS_GET = "scamFlow.scamFlow_networking.ip_enrichment.requests.get"
+WHOIS_PATH = "scamFlow.core.lookups.ip_enrichment.whois.whois"
+IPWHOIS_PATH = "scamFlow.core.lookups.ip_enrichment.IPWhois"
+REQUESTS_GET = "scamFlow.core.lookups.ip_enrichment.requests.get"
 
 
 @pytest.fixture
@@ -20,8 +20,8 @@ def no_network(monkeypatch):
     def forbidden(*args, **kwargs):
         raise AssertionError("network call attempted with an invalid IP")
 
-    monkeypatch.setattr("scamFlow.scamFlow_networking.ip_enrichment.requests.get", forbidden)
-    monkeypatch.setattr("scamFlow.scamFlow_networking.ip_geolocation.requests.get", forbidden)
+    monkeypatch.setattr("scamFlow.core.lookups.ip_enrichment.requests.get", forbidden)
+    monkeypatch.setattr("scamFlow.core.lookups.ip_geolocation.requests.get", forbidden)
 
 
 def test_domain_whois_success():

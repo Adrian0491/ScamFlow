@@ -2,9 +2,9 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from scamFlow.scamFlow_networking.safe_browsing import SafeBrowsingChecker
+from scamFlow.core.lookups.safe_browsing import SafeBrowsingChecker
 
-POST_PATH = "scamFlow.scamFlow_networking.safe_browsing.requests.post"
+POST_PATH = "scamFlow.core.lookups.safe_browsing.requests.post"
 
 
 @pytest.fixture
