@@ -6,7 +6,7 @@ from datetime import datetime
 class Logging:
     def __init__(
         self,
-        log_dir: str = "../Documents",
+        log_dir: str = "../",
         log_file: str = "scamFlow.log",
         level: int = logging.DEBUG if os.getenv("ENV") == "dev" else logging.INFO
     ) -> None:
