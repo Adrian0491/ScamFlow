@@ -4,3 +4,4 @@ python-whois
 ipwhois
 geopy
 streamlit
+flask
