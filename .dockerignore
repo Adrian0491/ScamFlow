@@ -1,0 +1,7 @@
+.git
+**/__pycache__
+**/*.pyc
+scamFlow/JSON_Output/*.json
+scamFlow/JSON_Output/*.csv
+scamFlow/logs
+scamFlow/raw_messages_models/*.log

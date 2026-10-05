@@ -66,6 +66,10 @@ class LogParser:
         self.extract_links()
         return self.parsed_data
 
+    def save_to_json(self, output_path: str) -> None:
+        with open(output_path, "w", encoding="utf-8") as f:
+            json.dump(self.parsed_data, f, indent=4, ensure_ascii=False)
+
     def parse_all_files(self, input_dir: str = RAW_MESSAGE_PATH, output_dir: str = JSON_OUTPUT_PATH) -> None:
         """
         Parses all files contained by the raw_messages_module Folder.

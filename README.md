@@ -16,17 +16,26 @@ ScamFlow is a proprietary reporting and monitoring toolkit designed to analyze, 
 ### Initial Features
 
 * Raw email parser
-* Domain + IP extractor
-* WHOIS and AbuseIP lookups
-* Report generator (.json, .csv, .eml)
+* Domain + IP extractor (domain from `From`, IP from `X-Originating-Ip`; body and redirect extraction still open)
+* WHOIS (domain and IP RDAP) and IP geolocation lookups
+* AbuseIPDB lookups ([AbuseIPDB](https://www.abuseipdb.com/))
+* Report generator (.json, .csv; .eml output still open)
+
+### Implemented, pending live verification
+
+These are built and covered by tests, but need their API keys to be exercised end to end:
+
+* AbuseIPDB integration (`ABUSEIPDB_API_KEY`)
+* Google Safe Browsing link check (`GOOGLE_SAFE_BROWSING_API_KEY`)
+* Email campaign frequency tracking (per sender domain, stored in `scamFlow/JSON_Output/campaign_tracker.json`)
+* Streamlit dashboard and Flask web UI
 
 ### Upcoming
 
-* Integration with [AbuseIPDB](https://www.abuseipdb.com/)
-* Google Safe Browsing phishing report API
-* Email campaign frequency tracking
-* Streamlit prototype dashboard or CLI `--report` output
 * Export to Logstash-ready format for SIEM ingestion (ElastiFlow, Elastic, etc.)
+* Submit reports to anti-abuse and anti-phishing platforms
+* Full SPF/DKIM/DMARC record validation
+* `.eml` report output
 
 ## How It Works (Overview)
 
@@ -68,7 +77,7 @@ A shared core with pluggable modules. Each module feeds findings into the same s
 
 | Layer | Tools |
 |---|---|
-| Backend | Python, FastAPI |
+| Backend | Python, Flask (current web UI), FastAPI (planned) |
 | Storage | PostgreSQL, Apache AGE (graph queries) |
 | Analysis | pandas, networkx |
 | Reports | matplotlib, plotly |
@@ -85,11 +94,58 @@ cd ScamFlow
 pip install -r requirements.txt
 ```
 
+For running tests, also install the dev requirements:
+
+```
+pip install -r requirements-dev.txt
+```
+
+### API keys (optional)
+
+Lookups that need a key read it from an environment variable. Without a key, that lookup returns an error or empty result, and the rest of the report still runs:
+
+| Variable | Used by |
+|---|---|
+| `ABUSEIPDB_API_KEY` | AbuseIPDB abuse check |
+| `IPINFO_TOKEN` | ipinfo.io geolocation |
+| `GOOGLE_SAFE_BROWSING_API_KEY` | Safe Browsing link check |
+
 ## Usage
+
+### CLI
 
 ```
 python scamflow.py --file suspicious.eml --report --output json
 python scamflow.py --paste-header
+```
+
+### Web UI (Flask)
+
+```
+python scamFlow/scamFlow_backend/flask_server.py
+```
+
+Then open http://127.0.0.1:5000 in a browser.
+
+### Dashboard (Streamlit)
+
+```
+streamlit run scamFlow/scamFlow_backend/server.py
+```
+
+### Docker
+
+```
+docker build -t scamflow .
+docker run -p 5000:5000 scamflow
+```
+
+Then open http://127.0.0.1:5000.
+
+## Testing
+
+```
+python -m pytest
 ```
 
 ## Development Rules
@@ -113,7 +169,7 @@ npx license-checker --summary
 
 ## Roadmap
 
-- [ ] Phase 1: Refactor into shared core + `email` module
+- [ ] Phase 1: Refactor into shared core + `email` module (partial: email parsing and lookups are separate modules, but there is no shared core layer yet)
 - [ ] Phase 2: PostgreSQL storage and findings schema
 - [ ] Phase 3: Graph layer (Apache AGE) and Python report charts
 - [ ] Phase 4: FastAPI endpoints

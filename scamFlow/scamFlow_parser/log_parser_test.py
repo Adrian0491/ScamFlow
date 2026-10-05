@@ -1,8 +1,10 @@
+import json
+import os
+import tempfile
 import unittest
 
-from log_parser import *
-from scamFlow.logging.log_indexing import *
-from unittest.mock import patch
+from scamFlow.scamFlow_parser.log_parser import LogParser
+
 
 class LogParserTesting(unittest.TestCase):
     """Main class for unit testing"""
@@ -40,12 +42,46 @@ class LogParserTesting(unittest.TestCase):
 
     def test_json_export(self):
         self.parser.extract_all()
-        self.parser.save_to_json("test_output.json")
 
-        with open("test_output.json", "r", encoding="utf-8") as f:
-            content = f.read()
-            self.assertIn("attacker@malicious.com", content)
-            self.assertIn("https://scamlink.net/verify", content)
+        with tempfile.TemporaryDirectory() as tmp:
+            output_path = os.path.join(tmp, "test_output.json")
+            self.parser.save_to_json(output_path)
+            with open(output_path, "r", encoding="utf-8") as f:
+                exported = json.load(f)
 
-if __name__ == '__main__':
+        self.assertEqual(exported["From"], "attacker@malicious.com")
+        self.assertIn("https://scamlink.net/verify", exported["Links"])
+
+    def test_sanitize_for_log_strips_line_breaks_and_control_chars(self):
+        forged = "attacker@x.com\r\n[INFO] fake success\x00"
+
+        cleaned = LogParser._sanitize_for_log(forged)
+
+        self.assertNotIn("\n", cleaned)
+        self.assertNotIn("\r", cleaned)
+        self.assertNotIn("\x00", cleaned)
+        self.assertEqual(cleaned, "attacker@x.com [INFO] fake success")
+
+    def test_sanitize_for_log_passes_none_through(self):
+        self.assertIsNone(LogParser._sanitize_for_log(None))
+
+    def test_link_extraction_keeps_phishing_url_characters(self):
+        self.parser.raw_email = "Click https://evil.example/a~b+c%28d%29?x=1&y=2#frag now"
+
+        self.parser.extract_links()
+
+        self.assertEqual(
+            self.parser.parsed_data["Links"],
+            ["https://evil.example/a~b+c%28d%29?x=1&y=2#frag"],
+        )
+
+    def test_link_extraction_stops_at_angle_bracket_and_quote(self):
+        self.parser.raw_email = '<a href="https://evil.example/login">x</a>'
+
+        self.parser.extract_links()
+
+        self.assertEqual(self.parser.parsed_data["Links"], ["https://evil.example/login"])
+
+
+if __name__ == "__main__":
     unittest.main()
