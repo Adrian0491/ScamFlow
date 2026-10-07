@@ -6,7 +6,7 @@ from datetime import datetime
 class Logging:
     def __init__(
         self,
-        log_dir: str = "../",
+        log_dir: str = "../logs",
         log_file: str = "scamFlow.log",
         level: int = logging.DEBUG if os.getenv("ENV") == "dev" else logging.INFO
     ) -> None:
@@ -31,7 +31,7 @@ class Logging:
         console_handler.setFormatter(console_format)
         self.logger.addHandler(console_handler)
 
-    def push_logs_to_github(self, commit_msg: str = None) -> str:
+    def push_logs_to_github(self, commit_msg: str) -> str:
         if not commit_msg:
             commit_msg = f"Updating scamFlow logs - {datetime.now().strftime('%H:%M %m-%d-%y')}"
 
@@ -83,5 +83,5 @@ if __name__ == "__main__":
     print(log.warning("No DKIM record found."))
     print(log.error("Failed to connect to AbuseIPDB."))
 
-    result = log.push_logs_to_github()
+    result = log.push_logs_to_github("Automated log update from ScamFlow.")
     print(result)
