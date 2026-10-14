@@ -11,4 +11,4 @@ COPY . .
 
 EXPOSE 5000
 
-CMD ["python", "-m", "flask", "--app", "scamFlow/scamFlow_backend/flask_server.py", "run", "--host", "0.0.0.0", "--port", "5000"]
+CMD ["python", "-m", "uvicorn", "scamFlow.scamFlow_backend.api:app", "--host", "0.0.0.0", "--port", "5000"]

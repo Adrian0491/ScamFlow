@@ -1,15 +1,13 @@
-import sys
-import os
 import unittest
 from unittest.mock import patch, Mock
 
-# Dynamically include the current script directory
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from scamFlow.core.lookups.ip_enrichment import IPEnricher, AbuseChecker, GeoLocator
 
-from ip_enrichment import IPEnricher, AbuseChecker, GeoLocator
+HTTP_GET = 'scamFlow.core.lookups.http_client.get'
+
 
 class TestIPEnricher(unittest.TestCase):
-    @patch('ip_enrichment.requests.get')
+    @patch(HTTP_GET)
     def test_enrich_ip_success(self, mock_get):
         mock_response = Mock()
         mock_response.json.return_value = {
@@ -30,10 +28,21 @@ class TestIPEnricher(unittest.TestCase):
 
         self.assertEqual(result["IP"], "8.8.8.8")
         self.assertEqual(result["City"], "Mountain View")
+        self.assertTrue(mock_get.call_args.args[0].startswith("http://ip-api.com/json/8.8.8.8?fields="))
+
+    @patch(HTTP_GET)
+    def test_enrich_ip_reports_api_failure_message(self, mock_get):
+        mock_get.return_value.json.return_value = {"status": "fail", "message": "reserved range"}
+
+        self.assertEqual(IPEnricher("8.8.8.8").enrich_ip(), {"Error": "reserved range"})
+
+    @patch(HTTP_GET, side_effect=TimeoutError("timed out"))
+    def test_enrich_ip_reports_network_errors(self, mock_get):
+        self.assertEqual(IPEnricher("8.8.8.8").enrich_ip(), {"Error": "timed out"})
 
 
 class TestAbuseChecker(unittest.TestCase):
-    @patch('ip_enrichment.requests.get')
+    @patch(HTTP_GET)
     def test_abuse_checker_success(self, mock_get):
         mock_response = Mock()
         mock_response.json.return_value = {
@@ -53,9 +62,26 @@ class TestAbuseChecker(unittest.TestCase):
         self.assertEqual(result["Abuse Score"], "10")
         self.assertEqual(result["Abuse Country"], "US")
 
+    @patch(HTTP_GET)
+    def test_abuse_checker_sends_key_header_and_query(self, mock_get):
+        mock_get.return_value.json.return_value = {"data": {}}
+
+        with patch.object(AbuseChecker, 'API_KEY', "dummy_api_key"):
+            AbuseChecker("8.8.8.8").abuse_checker()
+
+        self.assertEqual(mock_get.call_args.args[0], "https://api.abuseipdb.com/api/v2/check")
+        self.assertEqual(mock_get.call_args.kwargs["headers"]["Key"], "dummy_api_key")
+        self.assertEqual(mock_get.call_args.kwargs["params"], {"ipAddress": "8.8.8.8", "maxAgeInDays": 90})
+
+    @patch(HTTP_GET)
+    def test_abuse_checker_without_key_reports_missing_data(self, mock_get):
+        mock_get.return_value.json.return_value = {"errors": [{"detail": "Authentication failed"}]}
+
+        self.assertEqual(AbuseChecker("8.8.8.8").abuse_checker(), {"Error": "'data'"})
+
 
 class TestGeoLocator(unittest.TestCase):
-    @patch('ip_enrichment.requests.get')
+    @patch(HTTP_GET)
     def test_geo_locator_success(self, mock_get):
         mock_response = Mock()
         mock_response.json.return_value = {
@@ -77,6 +103,7 @@ class TestGeoLocator(unittest.TestCase):
 
         self.assertEqual(result["IP"], "8.8.8.8")
         self.assertEqual(result["City"], "Mountain View")
+        self.assertEqual(mock_get.call_args.args[0], "https://ipinfo.io/8.8.8.8?token=dummy_token")
 
 
 if __name__ == '__main__':

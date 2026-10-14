@@ -12,7 +12,7 @@ from scamFlow.core.lookups.ip_geolocation import geolocate_ip
 
 WHOIS_PATH = "scamFlow.core.lookups.ip_enrichment.whois.whois"
 IPWHOIS_PATH = "scamFlow.core.lookups.ip_enrichment.IPWhois"
-REQUESTS_GET = "scamFlow.core.lookups.ip_enrichment.requests.get"
+REQUESTS_GET = "scamFlow.core.lookups.http_client.get"
 
 
 @pytest.fixture
@@ -20,8 +20,8 @@ def no_network(monkeypatch):
     def forbidden(*args, **kwargs):
         raise AssertionError("network call attempted with an invalid IP")
 
-    monkeypatch.setattr("scamFlow.core.lookups.ip_enrichment.requests.get", forbidden)
-    monkeypatch.setattr("scamFlow.core.lookups.ip_geolocation.requests.get", forbidden)
+    # Every get/post goes through request(), so blocking it blocks all HTTP.
+    monkeypatch.setattr("scamFlow.core.lookups.http_client.request", forbidden)
 
 
 def test_domain_whois_success():

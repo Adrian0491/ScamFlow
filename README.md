@@ -8,7 +8,7 @@ ScamFlow is a proprietary reporting and monitoring toolkit designed to analyze, 
 * Perform IP/domain analysis (WHOIS, SPF/DKIM/DMARC, DNS)
 * Submit reports to known anti-abuse and anti-phishing platforms
 * Visualize findings through built-in dashboards, and export data to SIEM or threat intel platforms
-* Build an interactive CLI and a web UI (Streamlit as internal prototype, Angular for the final UI)
+* Build an interactive CLI and a web UI (Angular)
 * Expand beyond email into domain security audits, infrastructure mapping and traffic analysis
 
 ## Features (Planned & In Progress)
@@ -28,7 +28,7 @@ These are built and covered by tests, but need their API keys to be exercised en
 * AbuseIPDB integration (`ABUSEIPDB_API_KEY`)
 * Google Safe Browsing link check (`GOOGLE_SAFE_BROWSING_API_KEY`)
 * Email campaign frequency tracking (per sender domain, stored in `scamFlow/JSON_Output/campaign_tracker.json`)
-* Streamlit dashboard and Flask web UI
+* FastAPI service and Angular web UI
 
 ### Upcoming
 
@@ -77,12 +77,11 @@ A shared core with pluggable modules. Each module feeds findings into the same s
 
 | Layer | Tools |
 |---|---|
-| Backend | Python, Flask (current web UI), FastAPI (planned) |
+| Backend | Python, FastAPI |
 | Storage | PostgreSQL, Apache AGE (graph queries) |
 | Analysis | pandas, networkx |
 | Reports | matplotlib, plotly |
 | Frontend | Angular, Apache ECharts, Cytoscape.js, Leaflet |
-| Prototype UI | Streamlit |
 | Traffic ingestion | Zeek |
 | Deployment | Docker Compose |
 
@@ -121,14 +120,14 @@ python scamflow.py --paste-header
 
 ### Full stack (Docker Compose)
 
-Runs the Flask API and the Angular frontend together. No local Node install is needed.
+Runs the FastAPI service and the Angular frontend together. No local Node install is needed.
 
 ```
 docker compose up --build
 ```
 
 * Frontend: http://localhost:4200 (Angular dev server, proxies `/api` to the backend)
-* API: http://localhost:5000/api
+* API: http://localhost:5000/api, with interactive docs at http://localhost:5000/docs
 
 Saved reports persist in `scamFlow/JSON_Output/` on your machine. Compose sets `SCAMFLOW_INCLUDE_FIXTURES=1`, which also loads the synthetic sample reports from `scamFlow/test_fixtures/reports/` (clearly marked "synthetic" in the UI) so the charts and graph have something to show. Leave it unset to see only your own analyses.
 
@@ -136,7 +135,7 @@ Saved reports persist in `scamFlow/JSON_Output/` on your machine. Compose sets `
 |---|---|
 | `POST /api/analyze` | Analyze pasted text (JSON `raw_email`) or an uploaded file; returns the report and its `_id` |
 | `GET /api/analyses` | List saved analyses, newest first |
-| `GET /api/analyses/<id>` | One analysis with every output section |
+| `GET /api/analyses/{id}` | One analysis with every output section |
 | `GET /api/charts` | Chart-ready aggregates (pandas): emails per domain, SPF results, analyses per day |
 | `GET /api/graph` | Node/edge lists linking identical domains, IPs, ASNs and linked hosts |
 
@@ -145,13 +144,7 @@ If you change `package.json`, recreate the frontend's `node_modules` volume with
 ### Backend only
 
 ```
-python scamFlow/scamFlow_backend/flask_server.py
-```
-
-### Dashboard (Streamlit)
-
-```
-streamlit run scamFlow/scamFlow_backend/server.py
+python -m uvicorn scamFlow.scamFlow_backend.api:app --port 5000
 ```
 
 ## Testing
@@ -171,7 +164,7 @@ docker run --rm scamflow-frontend npx ng test --watch=false
 
 These apply to all contributors, human or AI.
 
-1. **Licensing:** only MIT, Apache 2.0, BSD, ISC or PostgreSQL-licensed dependencies. No GPL, AGPL or SSPL, including transitive dependencies. Ask before adding any new dependency.
+1. **Licensing:** only MIT, Apache 2.0, BSD (2- and 3-clause), ISC, PostgreSQL, PSF-2.0, 0BSD, Zlib or CC0-1.0 licensed dependencies. No GPL, AGPL, LGPL or SSPL, including transitive dependencies. MPL-2.0, CC-BY-4.0, BlueOak-1.0.0 and MIT-0 are tolerated only in dev-only build tooling that ships nothing (for example Angular's toolchain), never in runtime dependencies. Ask before adding any new dependency, and run the license check below.
 2. **Passive only:** lookups use passive sources (DNS, WHOIS, certificate transparency logs, public reputation data). No active scanning of third-party hosts.
 3. **Respect existing code:** do not rewrite working code unless asked. Explain any change to existing logic before making it.
 4. **Analysis logic is core IP:** scoring, correlation and "is this suspicious" heuristics are designed by the project owner. Explain proposed changes to this logic in detail before implementing.
@@ -180,18 +173,36 @@ These apply to all contributors, human or AI.
 
 ### License check
 
+Each command exits non-zero and names the offending package if a dependency uses a license outside rule 1. Run them after adding or upgrading a dependency. They work the same in PowerShell and Git Bash.
+
+Python runtime dependencies, checked inside the backend image (`pip-licenses` is installed in a throwaway container, not into the image):
+
 ```bash
-pip-licenses --order=license
-# frontend (run inside the frontend container):
-docker run --rm scamflow-frontend npx license-checker --summary
+docker compose build backend
+docker run --rm scamflow-backend sh -c "pip install -q --root-user-action=ignore --disable-pip-version-check pip-licenses && pip-licenses --summary --allow-only='MIT;MIT License;Apache-2.0;Apache Software License;BSD-2-Clause;BSD-3-Clause;BSD License;ISC;PostgreSQL;PSF-2.0;Python Software Foundation License;0BSD;Zlib;CC0-1.0;BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0'"
 ```
+
+Frontend runtime dependencies (what ships to browsers):
+
+```bash
+docker build -t scamflow-frontend ./scamFlow/frontend
+docker run --rm scamflow-frontend npx --yes license-checker --production --excludePrivatePackages --summary --onlyAllow "MIT;Apache-2.0;BSD-2-Clause;BSD-3-Clause;ISC;PostgreSQL;PSF-2.0;0BSD;Zlib;CC0-1.0"
+```
+
+Frontend build tooling, which also allows the dev-only exceptions from rule 1:
+
+```bash
+docker run --rm scamflow-frontend npx --yes license-checker --excludePrivatePackages --summary --onlyAllow "MIT;Apache-2.0;BSD-2-Clause;BSD-3-Clause;ISC;PostgreSQL;PSF-2.0;0BSD;Zlib;CC0-1.0;MPL-2.0;CC-BY-4.0;BlueOak-1.0.0;MIT-0;(Apache-2.0 AND BSD-3-Clause)"
+```
+
+If a check fails, review the new license before touching a list. The long `AND` entry is numpy's full license expression, so it changes whenever numpy adds a bundled component; that is intended to prompt a review. The generic "BSD License" and "MIT License" names come from package metadata and cannot tell BSD variants apart, so glance at any new package that reports only those.
 
 ## Roadmap
 
 - [x] Phase 1: Refactor into shared core + `email` module
 - [ ] Phase 2: PostgreSQL storage and findings schema
 - [ ] Phase 3: Graph layer (Apache AGE) and Python report charts
-- [ ] Phase 4: FastAPI endpoints
+- [ ] Phase 4: FastAPI endpoints (partial: the API is live and typed, but still reads saved JSON reports until Phase 2 adds PostgreSQL; `verdict`/`score`/`report_status` are not defined yet)
 - [ ] Phase 5: Angular UI (dashboards, graph view, map)
 - [ ] Phase 6: `domain-audit` and `infra-map` modules
 - [ ] Phase 7: `traffic` module (Zeek ingestion)

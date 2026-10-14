@@ -1,8 +1,9 @@
 dnspython
-requests
 python-whois
 ipwhois
 geopy
-streamlit
-flask
 pandas
+fastapi
+pydantic
+uvicorn
+python-multipart

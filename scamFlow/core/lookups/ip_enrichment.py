@@ -2,11 +2,15 @@ import glob
 import ipaddress
 import json
 import os
-import requests
+import sys
 import whois
 
 from ipwhois import IPWhois
 from typing import Dict, Optional
+
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..')))
+
+from scamFlow.core.lookups import http_client
 
 # Define the folder containing parsed JSON files
 JSON_DIR = "scamFlow/JSON_Output"
@@ -37,7 +41,7 @@ class IPEnricher:
             self.data = {"Error": error}
             return self.data
         try:
-            response = requests.get(
+            response = http_client.get(
                 f"http://ip-api.com/json/{self.ip}?fields=status,message,continent,country,regionName,city,isp,org,asname,query"
             )
             result = response.json()
@@ -80,7 +84,7 @@ class AbuseChecker:
             self.data = {"Error": error}
             return self.data
         try:
-            response = requests.get(
+            response = http_client.get(
                 self.API_URL,
                 headers=self.headers,
                 params={"ipAddress": self.ip, "maxAgeInDays": 90}
@@ -114,7 +118,7 @@ class GeoLocator:
             self.data = {"Error": error}
             return self.data
         try:
-            response = requests.get(f"{self.API_URL}/{self.ip}?token={self.TOKEN}")
+            response = http_client.get(f"{self.API_URL}/{self.ip}?token={self.TOKEN}")
             result = response.json()
             self.data = {
                 "IP": result.get("ip"),

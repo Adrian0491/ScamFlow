@@ -1,7 +1,11 @@
 import os
-import requests
+import sys
 
 from typing import Dict, List, Optional
+
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..')))
+
+from scamFlow.core.lookups import http_client
 
 
 class SafeBrowsingChecker:
@@ -32,7 +36,7 @@ class SafeBrowsingChecker:
             },
         }
         try:
-            response = requests.post(self.API_URL, params={"key": self.API_KEY}, json=body, timeout=10)
+            response = http_client.post(self.API_URL, params={"key": self.API_KEY}, json_body=body, timeout=10)
             response.raise_for_status()
             matches = response.json().get("matches", [])
             flagged = [

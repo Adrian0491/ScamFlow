@@ -4,7 +4,7 @@ import pytest
 
 from scamFlow.core.lookups.safe_browsing import SafeBrowsingChecker
 
-POST_PATH = "scamFlow.core.lookups.safe_browsing.requests.post"
+POST_PATH = "scamFlow.core.lookups.http_client.post"
 
 
 @pytest.fixture
@@ -52,7 +52,7 @@ def test_flagged_urls_are_returned(api_key):
             "platformType": "ANY_PLATFORM",
         }
     ]
-    sent_entries = mock_post.call_args.kwargs["json"]["threatInfo"]["threatEntries"]
+    sent_entries = mock_post.call_args.kwargs["json_body"]["threatInfo"]["threatEntries"]
     assert sent_entries == [{"url": "https://bad.example/login"}, {"url": "https://ok.example"}]
 
 

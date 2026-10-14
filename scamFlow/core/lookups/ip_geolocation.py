@@ -1,10 +1,15 @@
 import datetime
 import ipaddress
-import requests
 import json
+import os
+import sys
 import geopy
 
 from geopy.geocoders import Nominatim
+
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..')))
+
+from scamFlow.core.lookups import http_client
 
 # Tool 1: For structured geocoding
 geolocator = Nominatim(user_agent="scamFlow_detector")
@@ -48,9 +53,9 @@ def geolocate_ip(ip_address):
     except Exception as e:
         intel["geopy_error"] = f"Getcode failed due to {str(e)}"
         
-    # Backup attempt: Use ip-api.com with requests
+    # Backup attempt: Use ip-api.com over plain HTTP
     try:
-        response = requests.get(f"{API_URL}{ip_address}", timeout=5)
+        response = http_client.get(f"{API_URL}{ip_address}", timeout=5)
         if response.status_code == 200:
             api_data = response.json()
             if api_data.get("status") == "success":
