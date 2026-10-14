@@ -119,13 +119,34 @@ python scamflow.py --file suspicious.eml --report --output json
 python scamflow.py --paste-header
 ```
 
-### Web UI (Flask)
+### Full stack (Docker Compose)
+
+Runs the Flask API and the Angular frontend together. No local Node install is needed.
+
+```
+docker compose up --build
+```
+
+* Frontend: http://localhost:4200 (Angular dev server, proxies `/api` to the backend)
+* API: http://localhost:5000/api
+
+Saved reports persist in `scamFlow/JSON_Output/` on your machine. Compose sets `SCAMFLOW_INCLUDE_FIXTURES=1`, which also loads the synthetic sample reports from `scamFlow/test_fixtures/reports/` (clearly marked "synthetic" in the UI) so the charts and graph have something to show. Leave it unset to see only your own analyses.
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /api/analyze` | Analyze pasted text (JSON `raw_email`) or an uploaded file; returns the report and its `_id` |
+| `GET /api/analyses` | List saved analyses, newest first |
+| `GET /api/analyses/<id>` | One analysis with every output section |
+| `GET /api/charts` | Chart-ready aggregates (pandas): emails per domain, SPF results, analyses per day |
+| `GET /api/graph` | Node/edge lists linking identical domains, IPs, ASNs and linked hosts |
+
+If you change `package.json`, recreate the frontend's `node_modules` volume with `docker compose down -v` before the next `up --build`.
+
+### Backend only
 
 ```
 python scamFlow/scamFlow_backend/flask_server.py
 ```
-
-Then open http://127.0.0.1:5000 in a browser.
 
 ### Dashboard (Streamlit)
 
@@ -133,19 +154,17 @@ Then open http://127.0.0.1:5000 in a browser.
 streamlit run scamFlow/scamFlow_backend/server.py
 ```
 
-### Docker
-
-```
-docker build -t scamflow .
-docker run -p 5000:5000 scamflow
-```
-
-Then open http://127.0.0.1:5000.
-
 ## Testing
 
 ```
 python -m pytest
+```
+
+Frontend tests run inside the frontend image (Vitest + jsdom):
+
+```
+docker build -t scamflow-frontend ./scamFlow/frontend
+docker run --rm scamflow-frontend npx ng test --watch=false
 ```
 
 ## Development Rules
@@ -163,8 +182,8 @@ These apply to all contributors, human or AI.
 
 ```bash
 pip-licenses --order=license
-# frontend, once it exists:
-npx license-checker --summary
+# frontend (run inside the frontend container):
+docker run --rm scamflow-frontend npx license-checker --summary
 ```
 
 ## Roadmap

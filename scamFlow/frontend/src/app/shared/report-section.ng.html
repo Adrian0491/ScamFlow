@@ -1,0 +1,27 @@
+<section class="card section" [id]="sectionId()">
+  <h2>{{ title() }}</h2>
+  @if (!data()) {
+    <p class="muted">Not collected for this analysis.</p>
+  } @else if (errorText(); as message) {
+    <p class="error">{{ message }}</p>
+  } @else if (rows().length === 0) {
+    <p class="muted">No data.</p>
+  } @else {
+    <dl class="kv">
+      @for (row of rows(); track row.label) {
+        <dt>{{ row.label }}</dt>
+        <dd>
+          @if (row.list) {
+            <ul>
+              @for (item of row.list; track $index) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          } @else {
+            {{ row.text }}
+          }
+        </dd>
+      }
+    </dl>
+  }
+</section>

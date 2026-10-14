@@ -1,0 +1,92 @@
+{
+    "_synthetic": true,
+    "parsed": {
+        "From": "Acme Bank Support <alerts@acme-bank-verify.example>",
+        "Reply-To": "support@acme-bank-verify.example",
+        "Subject": "Action required: verify your account",
+        "Return-Path": "<bounce@acme-bank-verify.example>",
+        "X-Originating-Ip": "203.0.113.10",
+        "SPF": "fail (domain of acme-bank-verify.example does not designate 203.0.113.10 as permitted sender)",
+        "DKIM": null,
+        "Authentication-Results": "mx.example.test; spf=fail smtp.mailfrom=acme-bank-verify.example; dkim=none header.d=acme-bank-verify.example; dmarc=fail header.from=acme-bank-verify.example",
+        "Links": [
+            "https://acme-bank-verify.example/login",
+            "https://cdn-assets.example/a"
+        ]
+    },
+    "generated_at": "2026-10-01T09:14:00",
+    "dns": {
+        "A Records": [
+            "203.0.113.10"
+        ],
+        "MX Records": [
+            "mail.acme-bank-verify.example."
+        ],
+        "NS Records": [
+            "ns1.example-dns.test.",
+            "ns2.example-dns.test."
+        ]
+    },
+    "reverse_dns": {
+        "Reverse DNS": "host-10.example-host-a.test."
+    },
+    "ip_enrichment": {
+        "IP": "203.0.113.10",
+        "Continent": "Europe",
+        "Country": "NL",
+        "Region": "North Holland",
+        "City": "Amsterdam",
+        "ISP": "Example Hosting A",
+        "Organization": "Example Hosting A",
+        "AS Name": "AS64496 EXAMPLE-HOST-A"
+    },
+    "abuse_check": {
+        "Abuse Score": "91",
+        "Reported Times": "45",
+        "Last Reported": "2026-10-01T04:14:00+00:00",
+        "Abuse Country": "NL"
+    },
+    "geolocation": {
+        "IP": "203.0.113.10",
+        "City": "Amsterdam",
+        "Region": "North Holland",
+        "Country": "NL",
+        "Org": "AS64496 EXAMPLE-HOST-A",
+        "Hostname": "host-10.example-host-a.test",
+        "Anycast": "None",
+        "Bogon": "None",
+        "Privacy": "None"
+    },
+    "whois": {
+        "Domain WHOIS": {
+            "Registrar": "Example Registrar Ltd",
+            "Creation Date": "2026-09-22 09:14:00+00:00",
+            "Expiration Date": "2027-07-28 09:14:00+00:00",
+            "Name Servers": [
+                "NS1.EXAMPLE-DNS.TEST",
+                "NS2.EXAMPLE-DNS.TEST"
+            ],
+            "Org": "Redacted for Privacy",
+            "Country": "ZZ"
+        },
+        "IP WHOIS": {
+            "ASN": "64496",
+            "ASN Description": "EXAMPLE-HOST-A - Example Hosting A, NL",
+            "ASN Country Code": "NL",
+            "Network CIDR": "203.0.113.0/24",
+            "Network Name": "EXAMPLE-HOST-A"
+        }
+    },
+    "safe_browsing": {
+        "Error": "No Google Safe Browsing API key set (GOOGLE_SAFE_BROWSING_API_KEY)"
+    },
+    "campaign": {
+        "Domain": "acme-bank-verify.example",
+        "count": 1,
+        "first_seen": "2026-10-01T09:14:00",
+        "last_seen": "2026-10-01T09:14:00",
+        "subjects": [
+            "Action required: verify your account"
+        ]
+    }
+}

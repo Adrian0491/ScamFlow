@@ -1,0 +1,92 @@
+{
+    "_synthetic": true,
+    "parsed": {
+        "From": "Invoice Portal <alerts@invoice-portal.example>",
+        "Reply-To": "support@invoice-portal.example",
+        "Subject": "Overdue invoice #48213",
+        "Return-Path": "<bounce@invoice-portal.example>",
+        "X-Originating-Ip": "203.0.113.55",
+        "SPF": "neutral (invoice-portal.example does not designate permitted sender hosts)",
+        "DKIM": null,
+        "Authentication-Results": "mx.example.test; spf=neutral smtp.mailfrom=invoice-portal.example; dkim=none header.d=invoice-portal.example; dmarc=none header.from=invoice-portal.example",
+        "Links": [
+            "https://invoice-portal.example/login",
+            "https://cdn-assets.example/a"
+        ]
+    },
+    "generated_at": "2026-10-10T10:17:00",
+    "dns": {
+        "A Records": [
+            "203.0.113.55"
+        ],
+        "MX Records": [
+            "mail.invoice-portal.example."
+        ],
+        "NS Records": [
+            "ns1.example-dns.test.",
+            "ns2.example-dns.test."
+        ]
+    },
+    "reverse_dns": {
+        "Reverse DNS": "host-55.example-host-a.test."
+    },
+    "ip_enrichment": {
+        "IP": "203.0.113.55",
+        "Continent": "Europe",
+        "Country": "NL",
+        "Region": "North Holland",
+        "City": "Amsterdam",
+        "ISP": "Example Hosting A",
+        "Organization": "Example Hosting A",
+        "AS Name": "AS64496 EXAMPLE-HOST-A"
+    },
+    "abuse_check": {
+        "Abuse Score": "52",
+        "Reported Times": "26",
+        "Last Reported": "2026-10-10T05:17:00+00:00",
+        "Abuse Country": "NL"
+    },
+    "geolocation": {
+        "IP": "203.0.113.55",
+        "City": "Amsterdam",
+        "Region": "North Holland",
+        "Country": "NL",
+        "Org": "AS64496 EXAMPLE-HOST-A",
+        "Hostname": "host-55.example-host-a.test",
+        "Anycast": "None",
+        "Bogon": "None",
+        "Privacy": "None"
+    },
+    "whois": {
+        "Domain WHOIS": {
+            "Registrar": "Example Registrar Ltd",
+            "Creation Date": "2026-09-04 10:17:00+00:00",
+            "Expiration Date": "2027-08-06 10:17:00+00:00",
+            "Name Servers": [
+                "NS1.EXAMPLE-DNS.TEST",
+                "NS2.EXAMPLE-DNS.TEST"
+            ],
+            "Org": "Redacted for Privacy",
+            "Country": "ZZ"
+        },
+        "IP WHOIS": {
+            "ASN": "64496",
+            "ASN Description": "EXAMPLE-HOST-A - Example Hosting A, NL",
+            "ASN Country Code": "NL",
+            "Network CIDR": "203.0.113.0/24",
+            "Network Name": "EXAMPLE-HOST-A"
+        }
+    },
+    "safe_browsing": {
+        "Error": "No Google Safe Browsing API key set (GOOGLE_SAFE_BROWSING_API_KEY)"
+    },
+    "campaign": {
+        "Domain": "invoice-portal.example",
+        "count": 1,
+        "first_seen": "2026-10-10T10:17:00",
+        "last_seen": "2026-10-10T10:17:00",
+        "subjects": [
+            "Overdue invoice #48213"
+        ]
+    }
+}

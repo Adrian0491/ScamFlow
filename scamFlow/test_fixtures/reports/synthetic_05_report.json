@@ -1,0 +1,93 @@
+{
+    "_synthetic": true,
+    "parsed": {
+        "From": "QuickParcel Delivery <alerts@quickparcel-track.example>",
+        "Reply-To": "support@quickparcel-track.example",
+        "Subject": "Second attempt: delivery fee unpaid",
+        "Return-Path": "<bounce@quickparcel-track.example>",
+        "X-Originating-Ip": "198.51.100.25",
+        "SPF": "fail (domain of quickparcel-track.example does not designate 198.51.100.25 as permitted sender)",
+        "DKIM": null,
+        "Authentication-Results": "mx.example.test; spf=fail smtp.mailfrom=quickparcel-track.example; dkim=none header.d=quickparcel-track.example; dmarc=fail header.from=quickparcel-track.example",
+        "Links": [
+            "https://quickparcel-track.example/login",
+            "https://short.example/a"
+        ]
+    },
+    "generated_at": "2026-10-07T09:56:00",
+    "dns": {
+        "A Records": [
+            "198.51.100.25"
+        ],
+        "MX Records": [
+            "mail.quickparcel-track.example."
+        ],
+        "NS Records": [
+            "ns1.example-dns.test.",
+            "ns2.example-dns.test."
+        ]
+    },
+    "reverse_dns": {
+        "Reverse DNS": "vm-25.example-cloud-b.test."
+    },
+    "ip_enrichment": {
+        "IP": "198.51.100.25",
+        "Continent": "North America",
+        "Country": "US",
+        "Region": "Virginia",
+        "City": "Ashburn",
+        "ISP": "Example Cloud B",
+        "Organization": "Example Cloud B",
+        "AS Name": "AS64497 EXAMPLE-CLOUD-B"
+    },
+    "abuse_check": {
+        "Abuse Score": "64",
+        "Reported Times": "32",
+        "Last Reported": "2026-10-07T04:56:00+00:00",
+        "Abuse Country": "US"
+    },
+    "geolocation": {
+        "IP": "198.51.100.25",
+        "City": "Ashburn",
+        "Region": "Virginia",
+        "Country": "US",
+        "Org": "AS64497 EXAMPLE-CLOUD-B",
+        "Hostname": "vm-25.example-cloud-b.test",
+        "Anycast": "None",
+        "Bogon": "None",
+        "Privacy": "None"
+    },
+    "whois": {
+        "Domain WHOIS": {
+            "Registrar": "Example Registrar Ltd",
+            "Creation Date": "2026-09-10 09:56:00+00:00",
+            "Expiration Date": "2027-08-03 09:56:00+00:00",
+            "Name Servers": [
+                "NS1.EXAMPLE-DNS.TEST",
+                "NS2.EXAMPLE-DNS.TEST"
+            ],
+            "Org": "Redacted for Privacy",
+            "Country": "ZZ"
+        },
+        "IP WHOIS": {
+            "ASN": "64497",
+            "ASN Description": "EXAMPLE-CLOUD-B - Example Cloud B, US",
+            "ASN Country Code": "US",
+            "Network CIDR": "198.51.100.0/24",
+            "Network Name": "EXAMPLE-CLOUD-B"
+        }
+    },
+    "safe_browsing": {
+        "Error": "No Google Safe Browsing API key set (GOOGLE_SAFE_BROWSING_API_KEY)"
+    },
+    "campaign": {
+        "Domain": "quickparcel-track.example",
+        "count": 2,
+        "first_seen": "2026-10-05T09:42:00",
+        "last_seen": "2026-10-07T09:56:00",
+        "subjects": [
+            "Your parcel is waiting: pay customs fee",
+            "Second attempt: delivery fee unpaid"
+        ]
+    }
+}

@@ -1,0 +1,129 @@
+<section class="intro">
+  <h1>ScamFlow</h1>
+  <p class="muted">Analyze suspicious emails and see how senders, domains and infrastructure connect.</p>
+</section>
+
+@if (error(); as message) {
+  <p class="error" role="alert">{{ message }}</p>
+}
+
+<section class="stats" aria-label="Summary">
+  <div class="card stat"><span class="value">{{ stats().total }}</span><span class="muted">Analyses</span></div>
+  <div class="card stat"><span class="value">{{ stats().domains }}</span><span class="muted">Sender domains</span></div>
+  <div class="card stat"><span class="value">{{ stats().spfFailed }}</span><span class="muted">SPF fail / softfail</span></div>
+  <div class="card stat"><span class="value">{{ stats().synthetic }}</span><span class="muted">Synthetic samples</span></div>
+</section>
+
+<section class="card block" id="analyze">
+  <h2>Analyze an email</h2>
+  <textarea
+    aria-label="Raw email or headers"
+    placeholder="Paste raw email headers/body here..."
+    [value]="rawEmail()"
+    (input)="onTextInput($event)"
+  ></textarea>
+  <div class="actions">
+    <input type="file" accept=".eml,.log,.txt" aria-label="Email file" (change)="onFileChange($event)" />
+    <button class="btn" type="button" [disabled]="analyzing()" (click)="analyze()">
+      {{ analyzing() ? 'Analyzing...' : 'Analyze' }}
+    </button>
+  </div>
+  @if (analyzeError(); as message) {
+    <p class="error" role="alert">{{ message }}</p>
+  }
+</section>
+
+<section class="block" id="overview">
+  <h2>Overview</h2>
+  <div class="charts">
+    <div class="card chart-card">
+      <h3>Emails per sender domain</h3>
+      <div class="chart-box">
+        @if (domainsOption(); as option) {
+          <app-echart [option]="option" label="Emails per sender domain" />
+        } @else {
+          <p class="muted">No data yet.</p>
+        }
+      </div>
+    </div>
+    <div class="card chart-card">
+      <h3>SPF results</h3>
+      <div class="chart-box">
+        @if (spfOption(); as option) {
+          <app-echart [option]="option" label="SPF results" />
+        } @else {
+          <p class="muted">No data yet.</p>
+        }
+      </div>
+    </div>
+    <div class="card chart-card wide">
+      <h3>Analyses over time</h3>
+      <div class="chart-box">
+        @if (timelineOption(); as option) {
+          <app-echart [option]="option" label="Analyses over time" />
+        } @else {
+          <p class="muted">No data yet.</p>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card block" id="infrastructure">
+  <h2>Infrastructure graph</h2>
+  <p class="muted note">
+    Nodes are linked only when the exact same domain, IP, ASN or linked host appears.
+    Larger nodes appear in more analyses.
+  </p>
+  <div class="legend">
+    @for (kind of graphKinds; track kind[0]) {
+      <span><i class="swatch" [style.background]="kind[1]"></i>{{ kind[0] }}</span>
+    }
+  </div>
+  <div class="graph-box">
+    @if (graph(); as data) {
+      @if (data.nodes.length > 0) {
+        <app-relationship-graph [data]="data" />
+      } @else {
+        <p class="muted">No data yet.</p>
+      }
+    } @else {
+      <p class="muted">Loading...</p>
+    }
+  </div>
+</section>
+
+<section class="card block" id="analyses">
+  <h2>Analyses</h2>
+  @if (loading()) {
+    <p class="muted">Loading...</p>
+  } @else if (summaries().length === 0) {
+    <p class="muted">No analyses yet. Analyze an email above to get started.</p>
+  } @else {
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr><th>Analyzed</th><th>Sender</th><th>Subject</th><th>IP</th><th>SPF</th><th>Source</th></tr>
+        </thead>
+        <tbody>
+          @for (item of summaries(); track item.id) {
+            <tr>
+              <td>{{ item.analyzed_at | date: 'yyyy-MM-dd HH:mm' }}</td>
+              <td>{{ item.sender ?? '—' }}</td>
+              <td><a [routerLink]="['/analyses', item.id]">{{ item.subject ?? item.id }}</a></td>
+              <td>{{ item.ip ?? '—' }}</td>
+              <td><span [class]="'chip ' + item.spf">{{ item.spf }}</span></td>
+              <td>
+                @if (item.synthetic) {
+                  <span class="badge synthetic">synthetic</span>
+                } @else {
+                  <span class="badge">{{ item.source }}</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

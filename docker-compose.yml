@@ -1,0 +1,24 @@
+services:
+  backend:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      SCAMFLOW_INCLUDE_FIXTURES: "1"
+      ABUSEIPDB_API_KEY: ${ABUSEIPDB_API_KEY:-}
+      IPINFO_TOKEN: ${IPINFO_TOKEN:-}
+      GOOGLE_SAFE_BROWSING_API_KEY: ${GOOGLE_SAFE_BROWSING_API_KEY:-}
+    volumes:
+      - ./scamFlow/JSON_Output:/app/scamFlow/JSON_Output
+
+  frontend:
+    build: ./scamFlow/frontend
+    ports:
+      - "4200:4200"
+    environment:
+      BACKEND_URL: http://backend:5000
+    volumes:
+      - ./scamFlow/frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend

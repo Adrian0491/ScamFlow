@@ -1,0 +1,91 @@
+{
+    "_synthetic": true,
+    "parsed": {
+        "From": "Acme Bank Alerts <alerts@acmebank-secure.example>",
+        "Reply-To": "support@acmebank-secure.example",
+        "Subject": "Unusual sign-in detected",
+        "Return-Path": "<bounce@acmebank-secure.example>",
+        "X-Originating-Ip": "203.0.113.10",
+        "SPF": "softfail (domain of transitioning acmebank-secure.example discourages use of 203.0.113.10 as permitted sender)",
+        "DKIM": null,
+        "Authentication-Results": "mx.example.test; spf=softfail smtp.mailfrom=acmebank-secure.example; dkim=none header.d=acmebank-secure.example; dmarc=none header.from=acmebank-secure.example",
+        "Links": [
+            "https://acmebank-secure.example/login"
+        ]
+    },
+    "generated_at": "2026-10-04T09:35:00",
+    "dns": {
+        "A Records": [
+            "203.0.113.10"
+        ],
+        "MX Records": [
+            "mail.acmebank-secure.example."
+        ],
+        "NS Records": [
+            "ns1.example-dns.test.",
+            "ns2.example-dns.test."
+        ]
+    },
+    "reverse_dns": {
+        "Reverse DNS": "host-10.example-host-a.test."
+    },
+    "ip_enrichment": {
+        "IP": "203.0.113.10",
+        "Continent": "Europe",
+        "Country": "NL",
+        "Region": "North Holland",
+        "City": "Amsterdam",
+        "ISP": "Example Hosting A",
+        "Organization": "Example Hosting A",
+        "AS Name": "AS64496 EXAMPLE-HOST-A"
+    },
+    "abuse_check": {
+        "Abuse Score": "88",
+        "Reported Times": "44",
+        "Last Reported": "2026-10-04T04:35:00+00:00",
+        "Abuse Country": "NL"
+    },
+    "geolocation": {
+        "IP": "203.0.113.10",
+        "City": "Amsterdam",
+        "Region": "North Holland",
+        "Country": "NL",
+        "Org": "AS64496 EXAMPLE-HOST-A",
+        "Hostname": "host-10.example-host-a.test",
+        "Anycast": "None",
+        "Bogon": "None",
+        "Privacy": "None"
+    },
+    "whois": {
+        "Domain WHOIS": {
+            "Registrar": "Example Registrar Ltd",
+            "Creation Date": "2026-09-16 09:35:00+00:00",
+            "Expiration Date": "2027-07-31 09:35:00+00:00",
+            "Name Servers": [
+                "NS1.EXAMPLE-DNS.TEST",
+                "NS2.EXAMPLE-DNS.TEST"
+            ],
+            "Org": "Redacted for Privacy",
+            "Country": "ZZ"
+        },
+        "IP WHOIS": {
+            "ASN": "64496",
+            "ASN Description": "EXAMPLE-HOST-A - Example Hosting A, NL",
+            "ASN Country Code": "NL",
+            "Network CIDR": "203.0.113.0/24",
+            "Network Name": "EXAMPLE-HOST-A"
+        }
+    },
+    "safe_browsing": {
+        "Error": "No Google Safe Browsing API key set (GOOGLE_SAFE_BROWSING_API_KEY)"
+    },
+    "campaign": {
+        "Domain": "acmebank-secure.example",
+        "count": 1,
+        "first_seen": "2026-10-04T09:35:00",
+        "last_seen": "2026-10-04T09:35:00",
+        "subjects": [
+            "Unusual sign-in detected"
+        ]
+    }
+}

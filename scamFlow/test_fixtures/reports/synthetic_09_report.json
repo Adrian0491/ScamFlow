@@ -1,0 +1,92 @@
+{
+    "_synthetic": true,
+    "parsed": {
+        "From": "Gift Reward Center <alerts@gift-reward-center.example>",
+        "Reply-To": "support@gift-reward-center.example",
+        "Subject": "You have been selected for a gift card",
+        "Return-Path": "<bounce@gift-reward-center.example>",
+        "X-Originating-Ip": "192.0.2.77",
+        "SPF": "fail (domain of gift-reward-center.example does not designate 192.0.2.77 as permitted sender)",
+        "DKIM": null,
+        "Authentication-Results": "mx.example.test; spf=fail smtp.mailfrom=gift-reward-center.example; dkim=none header.d=gift-reward-center.example; dmarc=fail header.from=gift-reward-center.example",
+        "Links": [
+            "https://gift-reward-center.example/login",
+            "https://short.example/a"
+        ]
+    },
+    "generated_at": "2026-10-12T10:31:00",
+    "dns": {
+        "A Records": [
+            "192.0.2.77"
+        ],
+        "MX Records": [
+            "mail.gift-reward-center.example."
+        ],
+        "NS Records": [
+            "ns1.example-dns.test.",
+            "ns2.example-dns.test."
+        ]
+    },
+    "reverse_dns": {
+        "Reverse DNS": "srv-77.example-net-c.test."
+    },
+    "ip_enrichment": {
+        "IP": "192.0.2.77",
+        "Continent": "Europe",
+        "Country": "DE",
+        "Region": "Hesse",
+        "City": "Frankfurt",
+        "ISP": "Example Network C",
+        "Organization": "Example Network C",
+        "AS Name": "AS64498 EXAMPLE-NET-C"
+    },
+    "abuse_check": {
+        "Abuse Score": "70",
+        "Reported Times": "35",
+        "Last Reported": "2026-10-12T05:31:00+00:00",
+        "Abuse Country": "DE"
+    },
+    "geolocation": {
+        "IP": "192.0.2.77",
+        "City": "Frankfurt",
+        "Region": "Hesse",
+        "Country": "DE",
+        "Org": "AS64498 EXAMPLE-NET-C",
+        "Hostname": "srv-77.example-net-c.test",
+        "Anycast": "None",
+        "Bogon": "None",
+        "Privacy": "None"
+    },
+    "whois": {
+        "Domain WHOIS": {
+            "Registrar": "Example Registrar Ltd",
+            "Creation Date": "2026-08-31 10:31:00+00:00",
+            "Expiration Date": "2027-08-08 10:31:00+00:00",
+            "Name Servers": [
+                "NS1.EXAMPLE-DNS.TEST",
+                "NS2.EXAMPLE-DNS.TEST"
+            ],
+            "Org": "Redacted for Privacy",
+            "Country": "ZZ"
+        },
+        "IP WHOIS": {
+            "ASN": "64498",
+            "ASN Description": "EXAMPLE-NET-C - Example Network C, DE",
+            "ASN Country Code": "DE",
+            "Network CIDR": "192.0.2.0/24",
+            "Network Name": "EXAMPLE-NET-C"
+        }
+    },
+    "safe_browsing": {
+        "Error": "No Google Safe Browsing API key set (GOOGLE_SAFE_BROWSING_API_KEY)"
+    },
+    "campaign": {
+        "Domain": "gift-reward-center.example",
+        "count": 1,
+        "first_seen": "2026-10-12T10:31:00",
+        "last_seen": "2026-10-12T10:31:00",
+        "subjects": [
+            "You have been selected for a gift card"
+        ]
+    }
+}

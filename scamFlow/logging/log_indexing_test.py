@@ -43,7 +43,7 @@ class TestLogging(unittest.TestCase):
             subprocess.CompletedProcess(args=[], returncode=0, stdout=""),  # status
         ]
 
-        result = self.logger.push_logs_to_github()
+        result = self.logger.push_logs_to_github("Test commit")
         self.assertIn("No changes", result)
 
     @patch('subprocess.run')

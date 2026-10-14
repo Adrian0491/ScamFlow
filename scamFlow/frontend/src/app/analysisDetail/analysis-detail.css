@@ -1,0 +1,13 @@
+.back { display: inline-block; margin-bottom: 0.8rem; }
+
+.head { margin-bottom: 1rem; }
+.head h1 { word-break: break-word; }
+
+.meta { margin: 0 0 0.6rem; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+
+.auth { display: flex; gap: 1.2rem; margin: 0 0 0.8rem; }
+.auth-item { display: inline-flex; gap: 0.4rem; align-items: center; }
+
+.jump { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; font-size: 0.9rem; }
+
+:host ::ng-deep .section { margin-bottom: 0.9rem; scroll-margin-top: 1rem; }

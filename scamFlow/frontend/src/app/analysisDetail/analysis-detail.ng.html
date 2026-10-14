@@ -1,0 +1,43 @@
+<a class="back" routerLink="/">&larr; All analyses</a>
+
+@let current = state();
+@if (current.status === 'loading') {
+  <p class="muted">Loading...</p>
+} @else if (current.status === 'error') {
+  <p class="error" role="alert">{{ current.message }}</p>
+} @else {
+  @let detail = current.detail;
+
+  <header class="head">
+    <h1>{{ detail.subject ?? detail.id }}</h1>
+    <p class="meta muted">
+      <span>{{ detail.sender ?? 'Unknown sender' }}</span>
+      <span>· {{ detail.analyzed_at | date: 'yyyy-MM-dd HH:mm' }}</span>
+      <span>· {{ detail.id }}</span>
+      @if (detail.synthetic) {
+        <span class="badge synthetic">synthetic</span>
+      }
+    </p>
+    <p class="auth">
+      @for (name of authKeys; track name) {
+        <span class="auth-item">
+          <span class="muted">{{ name | uppercase }}</span>
+          <span [class]="'chip ' + detail.auth[name]">{{ detail.auth[name] }}</span>
+        </span>
+      }
+    </p>
+    <nav class="jump" aria-label="Sections">
+      @for (section of sections; track section.id) {
+        <a [href]="'#' + section.id" (click)="$event.preventDefault(); jump(section.id)">{{ section.title }}</a>
+      }
+    </nav>
+  </header>
+
+  @for (section of sections; track section.id) {
+    <app-report-section
+      [sectionId]="section.id"
+      [title]="section.title"
+      [data]="detail[section.key]"
+    />
+  }
+}
