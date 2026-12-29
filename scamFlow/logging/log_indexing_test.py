@@ -34,6 +34,12 @@ class TestLogging(unittest.TestCase):
         mock_error.assert_called_once_with(msg)
         self.assertIn("[ERROR]", result)
         self.assertIn(msg, result)
+        
+    def test_single_handler(self):
+        logger1 = Logging(log_dir="logs/test1")
+        logger2 = Logging(log_dir="logs/test2")
+
+        self.assertEqual(len(self.logger.logger.handlers), 1)
 
     @patch('logging.Logger.info')
     @patch('subprocess.run')

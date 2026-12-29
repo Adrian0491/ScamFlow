@@ -23,13 +23,14 @@ class Logging:
         self.logger = logging.getLogger("ScamFlowLogger")
 
         # Console handler
-        console_handler = logging.StreamHandler()
-        console_handler.setLevel(level)
-        console_format = logging.Formatter(
-            "%(asctime)s [%(levelname)s] %(message)s", "%m-%d-%y %H:%M"
-        )
-        console_handler.setFormatter(console_format)
-        self.logger.addHandler(console_handler)
+        if not self.logger.handlers:
+            console_handler = logging.StreamHandler()
+            console_handler.setLevel(level)
+            console_format = logging.Formatter(
+                "%(asctime)s [%(levelname)s] %(message)s", "%m-%d-%y %H:%M"
+            )
+            console_handler.setFormatter(console_format)
+            self.logger.addHandler(console_handler)
 
     def push_logs_to_github(self, commit_msg: str) -> str:
         if not commit_msg:
