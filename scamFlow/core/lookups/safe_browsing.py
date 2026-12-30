@@ -20,7 +20,7 @@ class SafeBrowsingChecker:
     def __init__(self, urls: List[str]):
         self.urls = list(dict.fromkeys(u for u in (urls or []) if u))
 
-    def check_urls(self) -> Dict[str, Optional[str, Any]]:
+    def check_urls(self) -> Dict[str, Any]:
         if not self.urls:
             return {"Checked": 0, "Flagged": []}
         if not self.API_KEY:
