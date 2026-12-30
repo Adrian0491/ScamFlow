@@ -1,7 +1,7 @@
 import os
 import sys
 
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..')))
 
@@ -20,7 +20,7 @@ class SafeBrowsingChecker:
     def __init__(self, urls: List[str]):
         self.urls = list(dict.fromkeys(u for u in (urls or []) if u))
 
-    def check_urls(self) -> Dict[str, Optional[str]]:
+    def check_urls(self) -> Dict[str, Optional[str, Any]]:
         if not self.urls:
             return {"Checked": 0, "Flagged": []}
         if not self.API_KEY:

@@ -141,7 +141,7 @@ class WhoisLookup:
     an IP address (via IPWhois/RDAP), to help identify who registered the
     infrastructure behind a scam campaign.
     """
-    def __init__(self, domain: str = None, ip: str = None):
+    def __init__(self, domain: str = "", ip: str = ""):
         self.domain = domain
         self.ip = ip
 

@@ -14,7 +14,7 @@ class DNSLookup:
     with centralized logging for failures.
     """
 
-    def __init__(self, lookup_ip: str = None, domain: str = None):
+    def __init__(self, lookup_ip: str = "", domain: str = ""):
         self.lookup_ip = lookup_ip
         self.domain = domain
         self.logger = Logging()
