@@ -11,10 +11,11 @@ from typing import Dict, Optional
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..')))
 
 from scamFlow.core.lookups import http_client
+from scamFlow.logging.log_indexing import Logging
 
 # Define the folder containing parsed JSON files
 JSON_DIR = "scamFlow/JSON_Output"
-
+log = Logging()
 
 def _validate_ip(ip: str) -> Optional[str]:
     """Return an error message if ip is not a well-formed IP address, else None."""
@@ -34,6 +35,7 @@ class IPEnricher:
     def __init__(self, ip_address: str):
         self.ip = ip_address
         self.data: Dict[str, Optional[str]] = {}
+
 
     def enrich_ip(self) -> Dict[str, Optional[str]]:
         error = _validate_ip(self.ip)
@@ -58,8 +60,10 @@ class IPEnricher:
                 }
             else:
                 self.data = {"Error": result.get("message", "Unknown failure")}
+                log.warning(f"IP enrichment failed for {self.ip}: {result.get('message')}")
         except Exception as e:
             self.data = {"Error": str(e)}
+            log.error(f"Unexpected error occurred while enriching IP {self.ip}: {e}")
         return self.data
 
 class AbuseChecker:
@@ -69,6 +73,7 @@ class AbuseChecker:
     """
     API_KEY = os.getenv("ABUSEIPDB_API_KEY", "")  # set the ABUSEIPDB_API_KEY env var
     API_URL = "https://api.abuseipdb.com/api/v2/check"
+
 
     def __init__(self, ip: str):
         self.ip = ip
@@ -83,6 +88,10 @@ class AbuseChecker:
         if error:
             self.data = {"Error": error}
             return self.data
+        if not self.API_KEY:
+            self.data = {"Error": "AbuseIPDB API key not set in environment variable ABUSEIPDB_API_KEY"}
+            return self.data
+            log.warning("AbuseIPDB API key not set in environment variable ABUSEIPDB_API_KEY")
         try:
             response = http_client.get(
                 self.API_URL,
@@ -98,6 +107,7 @@ class AbuseChecker:
             }
         except Exception as e:
             self.data = {"Error": str(e)}
+            log.error(f"Unexpected error occurred while checking abuse for IP {self.ip}: {e}")
         return self.data
 
 class GeoLocator:
@@ -132,6 +142,7 @@ class GeoLocator:
                 "Privacy": str(result.get("privacy")),
             }
         except Exception as e:
+            log.error(f"Unexpected error occurred while looking up geo for IP {self.ip}: {e}")
             self.data = {"Error": str(e)}
         return self.data
 
@@ -159,6 +170,7 @@ class WhoisLookup:
                 "Country": result.get("country"),
             }
         except Exception as e:
+            log.error(f"Unexpected error occurred while looking up WHOIS for domain {self.domain}: {e}")
             return {"Error": str(e)}
 
     def ip_whois(self) -> Dict[str, Optional[str]]:
@@ -176,6 +188,7 @@ class WhoisLookup:
                 "Network CIDR": network.get("cidr"),
             }
         except Exception as e:
+            log.error(f"Unexpected error occurred while looking up WHOIS for IP {self.ip}: {e}")
             return {"Error": str(e)}
 
     def to_dict(self) -> Dict[str, Dict[str, Optional[str]]]:

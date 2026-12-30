@@ -61,6 +61,14 @@ class TestAbuseChecker(unittest.TestCase):
 
         self.assertEqual(result["Abuse Score"], "10")
         self.assertEqual(result["Abuse Country"], "US")
+        
+    @patch(HTTP_GET)
+    def test_abuse_checker_without_key_skips_the_call(self, mock_get):
+        with patch.object(AbuseChecker, 'API_KEY', ""):
+            result = AbuseChecker("8.8.8.8").abuse_checker()
+
+        self.assertEqual(result, {"Error": "No AbuseIPDB API key set (ABUSEIPDB_API_KEY)"})
+        mock_get.assert_not_called()
 
     @patch(HTTP_GET)
     def test_abuse_checker_sends_key_header_and_query(self, mock_get):
